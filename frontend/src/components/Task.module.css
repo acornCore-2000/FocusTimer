@@ -1,0 +1,700 @@
+.taskWrapper,
+.taskContainer,
+.editContainer {
+  --card: var(--glass-bg);
+  --field: rgba(118, 118, 128, 0.24);
+  --label: #ffffff;
+  --label-2: rgba(235, 235, 245, 0.6);
+  --label-3: rgba(235, 235, 245, 0.3);
+  --line: rgba(84, 84, 88, 0.65);
+  --blue: #007aff;
+  --blue-press: #0062cc;
+  --blue-bg: rgba(0, 122, 255, 0.22);
+  --green: #34c759;
+  --orange: #ff9500;
+  --red: #ff3b30;
+  --shadow: var(--glass-shadow);
+  --btn-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.22);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--label);
+}
+
+.taskWrapper {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 8px;
+}
+
+.taskWrapper:hover,
+.taskWrapper:focus-within,
+.taskWrapper:has(:focus-visible) {
+  z-index: 5;
+}
+
+.taskWrapper.taskWrapper:has(form) {
+  z-index: 10;
+}
+
+.taskContainer {
+  --pri: var(--blue);
+  --radius: 18px;
+  --timer-w: 76px;
+  --timer-h: 66px;
+  --chip-h: 15px;
+  --chip-fs: 9px;
+  --chip-px: 6px;
+  container-type: inline-size;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "check info meta timer";
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--timer-h);
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-sizing: border-box;
+  transition: min-height 0.3s var(--ease);
+}
+
+.taskContainer:has(form) {
+  min-height: 122px;
+}
+
+.taskContainer[data-priority="High"] {
+  --pri: var(--red);
+}
+
+.taskContainer[data-priority="Medium"] {
+  --pri: var(--orange);
+}
+
+.taskContainer[data-priority="Low"] {
+  --pri: var(--green);
+}
+
+.taskContainer[data-done="true"] {
+  --pri: var(--label-3);
+}
+
+.checkBox {
+  grid-area: check;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0 0 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--pri);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease);
+}
+
+.checkBox svg {
+  width: 22px;
+  height: 22px;
+}
+
+.taskContainer[data-done="true"] .checkBox {
+  color: var(--green);
+}
+
+.checkBox:active {
+  transform: scale(0.86);
+}
+
+.taskInfo {
+  grid-area: info;
+  align-self: center;
+  min-width: 0;
+  padding: 8px 6px 8px 4px;
+}
+
+.taskName,
+.compeletedTaskName {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.taskName {
+  color: var(--label);
+}
+
+.compeletedTaskName {
+  color: var(--label-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+}
+
+.durationInfo {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+p.description {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--label-2);
+  overflow-wrap: anywhere;
+}
+
+p.description:empty {
+  display: none;
+}
+
+.meta {
+  grid-area: meta;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 6px 6px 6px 0;
+}
+
+.meta:empty {
+  display: none;
+}
+
+.High,
+.Medium,
+.Low,
+.day,
+span.time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--chip-h);
+  padding: 0 var(--chip-px);
+  border-radius: 999px;
+  font-size: var(--chip-fs);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.High {
+  color: #ffffff;
+  background: var(--red);
+}
+
+.Medium {
+  color: #ffffff;
+  background: var(--orange);
+}
+
+.Low {
+  color: #ffffff;
+  background: var(--green);
+}
+
+.day {
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+
+span.time {
+  color: var(--label-2);
+  background: var(--field);
+}
+
+.actions {
+  display: contents;
+}
+
+.timerSlot {
+  grid-area: timer;
+  position: relative;
+  display: flex;
+  width: var(--timer-w);
+  min-height: var(--timer-h);
+  background: #3a3a3c;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.buttons {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 0;
+  padding: 4px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.3s var(--ease), padding 0.3s var(--ease),
+    opacity 0.2s ease;
+}
+
+.editButton,
+.deleteButton {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--btn-shadow);
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.editButton::after,
+.deleteButton::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.editButton {
+  color: var(--blue);
+}
+
+.deleteButton {
+  color: var(--red);
+}
+
+.editButton:active,
+.deleteButton:active {
+  transform: scale(0.88);
+}
+
+.editContainer {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 8px;
+  padding: 10px;
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-sizing: border-box;
+}
+
+.editForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.editInput,
+input.description,
+input.time,
+.estimatedInput,
+.prioritySelect {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 11px;
+  margin: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--label);
+  background: var(--field);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.editInput {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+input.description {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--label-2);
+}
+
+.estimatedInput {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  -moz-appearance: textfield;
+}
+
+.estimatedInput::-webkit-outer-spin-button,
+.estimatedInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input.time {
+  grid-column: 1;
+  grid-row: 4;
+  display: block;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  accent-color: var(--blue);
+  background-color: var(--field);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  cursor: pointer;
+}
+
+input.time::-webkit-calendar-picker-indicator {
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.prioritySelect {
+  grid-column: 2;
+  grid-row: 4;
+  padding-right: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 10px auto;
+  background-position: right 11px center;
+}
+
+.prioritySelect:has(option[value=""]:checked) {
+  color: var(--label-3);
+  font-weight: 400;
+}
+
+.prioritySelect:has(option[value="High"]:checked) {
+  color: var(--red);
+}
+
+.prioritySelect:has(option[value="Medium"]:checked) {
+  color: var(--orange);
+}
+
+.prioritySelect:has(option[value="Low"]:checked) {
+  color: var(--green);
+}
+
+.prioritySelect option {
+  color: var(--label);
+  background: var(--card);
+}
+
+.editInput::placeholder,
+input.description::placeholder,
+.estimatedInput::placeholder {
+  color: var(--label-3);
+  font-weight: 400;
+}
+
+.estimatedText {
+  grid-column: 1;
+  grid-row: 5;
+  align-self: center;
+  padding-left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.editInput:focus,
+input.description:focus,
+input.time:focus,
+.estimatedInput:focus,
+.prioritySelect:focus {
+  border-color: var(--blue);
+  background-color: var(--card);
+  box-shadow: 0 0 0 3px var(--blue-bg);
+}
+
+.submitButton {
+  grid-column: 2;
+  grid-row: 5;
+  justify-self: end;
+  min-width: 96px;
+  min-height: 34px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  color: #ffffff;
+  background: var(--blue);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background-color 0.2s ease;
+}
+
+.submitButton:active {
+  transform: scale(0.97);
+  background: var(--blue-press);
+}
+
+.checkBox:focus-visible,
+.editButton:focus-visible,
+.deleteButton:focus-visible,
+.submitButton:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .taskWrapper:hover .buttons,
+  .taskWrapper:has(:focus-visible) .buttons {
+    width: 40px;
+    padding: 4px 4px 4px 8px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .taskWrapper:hover .buttons {
+    width: 0;
+    padding: 4px 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .taskWrapper[data-actions-visible="true"] .buttons {
+    width: 40px;
+    padding: 4px 4px 4px 8px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .taskWrapper:has(:focus-visible) .buttons {
+    width: 40px;
+    padding: 4px 4px 4px 8px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (hover: hover) {
+  .checkBox:hover {
+    background: var(--field);
+  }
+
+  .editButton:hover {
+    background: var(--blue);
+    color: #ffffff;
+  }
+
+  .deleteButton:hover {
+    background: var(--red);
+    color: #ffffff;
+  }
+
+  .submitButton:hover {
+    background: var(--blue-press);
+  }
+}
+
+@media (min-width: 560px) {
+  .taskContainer {
+    --radius: 20px;
+    --timer-w: 92px;
+    --timer-h: 74px;
+    --chip-h: 17px;
+    --chip-fs: 10px;
+    --chip-px: 7px;
+  }
+
+  .taskContainer:has(form) {
+    min-height: 86px;
+  }
+
+  .checkBox {
+    margin: 0 0 0 6px;
+  }
+
+  .checkBox svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .taskInfo {
+    padding: 10px 10px 10px 6px;
+  }
+
+  .taskName,
+  .compeletedTaskName {
+    font-size: 16px;
+  }
+
+  .durationInfo {
+    font-size: 12px;
+  }
+
+  p.description {
+    font-size: 13.5px;
+  }
+
+  .meta {
+    padding: 7px 10px 7px 0;
+  }
+
+  .editContainer {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .editForm {
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .editInput,
+  input.description,
+  input.time,
+  .estimatedInput,
+  .prioritySelect {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .editInput {
+    font-size: 15px;
+  }
+
+  .prioritySelect {
+    padding-right: 26px;
+  }
+
+  .estimatedInput {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  input.time {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .prioritySelect {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .estimatedText {
+    grid-column: 1 / 3;
+    grid-row: 4;
+  }
+
+  .submitButton {
+    grid-column: 3;
+    grid-row: 4;
+    min-width: 0;
+    width: 100%;
+    min-height: 32px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 640px) and (hover: hover) {
+  .buttons {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: auto;
+    padding: 0 0 0 8px;
+    overflow: visible;
+    transform: translate(-14px, -50%);
+    transition: transform 0.3s var(--ease), opacity 0.2s ease;
+  }
+
+  .taskWrapper:hover .buttons,
+  .taskWrapper:has(:focus-visible) .buttons {
+    width: auto;
+    padding: 0 0 0 8px;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (min-width: 640px) and (hover: none) and (pointer: coarse) {
+  .taskWrapper:hover .buttons {
+    width: 0;
+    padding: 0;
+  }
+
+  .taskWrapper[data-actions-visible="true"] .buttons,
+  .taskWrapper:has(:focus-visible) .buttons {
+    width: auto;
+    padding: 0 0 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taskContainer,
+  .checkBox,
+  .editButton,
+  .deleteButton,
+  .submitButton,
+  .editInput,
+  input.description,
+  input.time,
+  .estimatedInput,
+  .prioritySelect,
+  .buttons {
+    transition: none;
+  }
+}
+
+.taskContainer:has([data-timer-active]) .timerSlot {
+  position: static;
+  border-radius: var(--radius);
+}

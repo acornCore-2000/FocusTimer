@@ -1,0 +1,419 @@
+
+.formContainer {
+  --card: var(--glass-bg);
+  --field: rgba(118, 118, 128, 0.24);
+  --label: #ffffff;
+  --label-2: rgba(235, 235, 245, 0.6);
+  --label-3: rgba(235, 235, 245, 0.3);
+  --line: rgba(84, 84, 88, 0.65);
+  --blue: #007aff;
+  --blue-press: #0062cc;
+  --blue-bg: rgba(0, 122, 255, 0.22);
+  --green: #34c759;
+  --orange: #ff9500;
+  --red: #ff3b30;
+  --shadow: var(--glass-shadow);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Add button wrapper */
+.addWrapper {
+  position: fixed;
+  z-index: 999;
+  left: 24px;
+  bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating add button */
+.addButton {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 30px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease),
+    background-color 0.2s ease;
+}
+
+.addButton:hover {
+  background: var(--blue-press);
+}
+
+.addButton:active {
+  transform: scale(0.88);
+}
+
+/* Fullscreen overlay */
+.formContainer:has(.form) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: overlayIn 0.25s ease both;
+}
+
+/* Form card */
+.form {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 40px);
+  padding: 10px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: var(--card);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+
+  animation: formIn 0.3s var(--ease) both;
+}
+
+/* Inputs */
+.input,
+.form input[type="number"],
+.select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 11px;
+  margin: 0;
+  box-sizing: border-box;
+
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--label);
+
+  background: var(--field);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  outline: none;
+
+  transition: border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+    appearance: none;
+-webkit-appearance: none;
+}
+
+.input:focus,
+.form input[type="number"]:focus,
+.select:focus {
+  border-color: var(--blue);
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--blue-bg);
+}
+
+/* Placeholders */
+.input::placeholder,
+.form input[type="number"]::placeholder {
+  color: var(--label-3);
+  font-weight: 400;
+}
+
+/* Title */
+.form > .input:first-child {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Description */
+.form > .input:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--label-2);
+}
+
+/* Estimated duration */
+.form input[type="number"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  -moz-appearance: textfield;
+}
+
+.form input[type="number"]::-webkit-inner-spin-button,
+.form input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Estimated duration text */
+.form > span {
+  grid-column: 1;
+  grid-row: 5;
+  padding-left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Time */
+.form input[type="time"] {
+  grid-column: 1;
+  grid-row: 4;
+  display: block;
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  accent-color: var(--blue);
+  background-color: var(--field);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  cursor: pointer;
+}
+
+.form input[type="time"]:focus {
+  border-color: var(--blue);
+  background-color: var(--card);
+  box-shadow: 0 0 0 3px var(--blue-bg);
+}
+
+.form input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+/* Priority */
+.select {
+  grid-column: 2;
+  grid-row: 4;
+  padding-right: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+  color-scheme: light dark;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 10px auto;
+  background-position: right 11px center;
+}
+
+.select option {
+  color: var(--label);
+  background: var(--card);
+}
+
+.select:has(option[value=""]:checked) {
+  color: var(--label-3);
+  font-weight: 400;
+}
+
+.select:has(option[value="High"]:checked) {
+  color: var(--red);
+}
+
+.select:has(option[value="Medium"]:checked) {
+  color: var(--orange);
+}
+
+.select:has(option[value="Low"]:checked) {
+  color: var(--green);
+}
+
+/* Bottom buttons */
+.buttons {
+  grid-column: 2;
+  grid-row: 5;
+  justify-self: end;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.cancelButton,
+.addSubmitButton {
+  min-width: 96px;
+  min-height: 34px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: transform 0.25s var(--ease),
+    background-color 0.2s ease;
+}
+
+/* Cancel */
+.cancelButton {
+  color: #ffffff;
+  background: var(--red);
+}
+
+.cancelButton:hover {
+  background: #d92d25;
+}
+
+/* Add */
+.addSubmitButton {
+  color: #ffffff;
+  background: var(--blue);
+}
+
+.addSubmitButton:hover {
+  background: var(--blue-press);
+}
+
+.cancelButton:active,
+.addSubmitButton:active {
+  transform: scale(0.96);
+}
+
+/* Animations */
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes formIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tablet and desktop */
+@media (min-width: 560px) {
+  .form {
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .input,
+  .form input[type="number"],
+  .select {
+    min-height: 32px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .form input[type="number"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .form input[type="time"] {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .select {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .form > .input:first-child {
+    font-size: 15px;
+  }
+
+  .form > span {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .buttons {
+    grid-column: 2 / -1;
+    grid-row: 4;
+  }
+
+  .cancelButton,
+  .addSubmitButton {
+    min-width: 85px;
+    min-height: 32px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .formContainer:has(.form) {
+    padding: 16px;
+  }
+
+  .form {
+    max-height: calc(100dvh - 32px);
+  }
+
+  .buttons {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    justify-self: end;
+  }
+
+  .cancelButton,
+  .addSubmitButton {
+    min-width: 85px;
+  }
+
+  .addWrapper {
+    left: 18px;
+    bottom: 20px;
+  }
+
+  .addButton {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .form,
+  .formContainer:has(.form),
+  .addButton,
+  .cancelButton,
+  .addSubmitButton {
+    animation: none;
+    transition: none;
+  }
+}
