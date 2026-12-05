@@ -1,42 +1,52 @@
 # FocusTimer
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-2026-61DAFB?logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-Powered-646CFF?logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-green" />
+  <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Express-000000?logo=express&logoColor=white" />
 </p>
 
 <p align="center">
-  A lightweight task manager with per-task Pomodoro timers, a responsive dark glass interface, and image export.
+  A lightweight task manager with individual Pomodoro timers, focus tracking, and PNG image export.
 </p>
-
----
 
 ## Preview
 
-<p align="center">
-  <img src="screenshots/tasks.png" width="48%" alt="Task list" />
-  <img src="screenshots/addtask.png" width="48%" alt="Add task" />
-</p>
-
-<p align="center">
-  <img src="screenshots/timer.png" width="48%" alt="Focus timer" />
-  <img src="screenshots/exportimage.png" width="48%" alt="Image export" />
-</p>
-
----
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="screenshots/tasks.png" width="180" alt="Task list" />
+      <br />
+      <sub>Task List</sub>
+    </td>
+    <td align="center">
+      <img src="screenshots/addtask.png" width="180" alt="Add task" />
+      <br />
+      <sub>Add Task</sub>
+    </td>
+    <td align="center">
+      <img src="screenshots/timer.png" width="180" alt="Focus timer" />
+      <br />
+      <sub>Focus Timer</sub>
+    </td>
+    <td align="center">
+      <img src="screenshots/exportimage.png" width="180" alt="Image export" />
+      <br />
+      <sub>Image Export</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
 - **Task Management** — Create, edit, delete, and complete tasks.
-- **Task Details** — Add descriptions, priorities, scheduled times, and estimated durations.
-- **Pomodoro Timer** — Run individual focus and break sessions for each task.
+- **Task Details** — Set priorities, descriptions, scheduled times, and estimated durations.
+- **Pomodoro Timer** — Individual focus and break sessions for each task.
 - **Timer Controls** — Pause, resume, stop, and skip timer phases.
-- **Focus Tracking** — Track focused time and compare it with task estimates.
-- **Image Export** — Export completed tasks as PNG images.
-- **Responsive Interface** — Dark glass design with hover controls on desktop and long-press controls on touch devices.
+- **Focus Tracking** — Track focused time and compare it with estimates.
+- **PNG Export** — Export completed tasks as images.
+- **Responsive UI** — Dark glass interface with desktop hover and touch long-press controls.
 
 ## Getting Started
 
@@ -47,27 +57,10 @@
 
 ### Installation
 
-Clone the repository:
-
 ```bash
-git clone YOUR_REPOSITORY_URL
-```
-
-Navigate to the frontend directory:
-
-```bash
-cd frontend
-```
-
-Install dependencies:
-
-```bash
+git clone https://github.com/acornCore-2000/FocusTimer.git
+cd FocusTimer/frontend
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
@@ -75,16 +68,16 @@ Open the development URL shown in your terminal (typically `http://localhost:517
 
 ## Usage
 
-1. Select the add button and enter a task title and estimated duration.
-2. Add optional details such as description, priority, and scheduled time.
-3. Hover over a task on desktop or long-press it on touch devices to access edit and delete controls.
-4. Open the task's focus control and configure focus and break durations.
-5. Control your timer using pause, resume, stop, and skip.
-6. Mark a task as complete and use the share button to export it as a PNG image.
+1. Create a task with a title and estimated duration.
+2. Add optional details such as priority, description, and scheduled time.
+3. Hover over a task or long-press it to access edit and delete controls.
+4. Open its focus control and configure focus and break durations.
+5. Pause, resume, stop, or skip timer phases.
+6. Complete a task and export it as a PNG image.
 
 ## Available Scripts
 
-Run these commands from the `frontend` directory:
+Run from the `frontend` directory.
 
 | Command | Description |
 | --- | --- |
@@ -94,7 +87,7 @@ Run these commands from the `frontend` directory:
 
 ## Optional Backend
 
-The repository also includes a standalone Express server.
+A standalone Express server is included in the repository.
 
 ```bash
 cd backend
@@ -102,7 +95,7 @@ npm install
 npm run dev
 ```
 
-The server listens on port `5000`.
+The server runs on port `5000`.
 
 **Note:** The frontend does not currently use the backend. Tasks are stored in memory and are cleared when the page is reloaded.
 
