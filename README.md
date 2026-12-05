@@ -11,6 +11,16 @@ A lightweight task manager with per-task Pomodoro timers, a responsive dark glas
 - Track focused time and compare it with the task's estimate.
 - Export completed tasks as PNG images.
 
+## Screenshots
+
+| Task list | Add a task |
+| --- | --- |
+| ![Task list](screenshots/tasks.png) | ![Add task form](screenshots/addtask.png) |
+
+| Focus timer | Image export |
+| --- | --- |
+| ![Focus timer](screenshots/timer.png) | ![Task image export](screenshots/exportimage.png) |
+
 ## Getting Started
 
 ### Prerequisites
