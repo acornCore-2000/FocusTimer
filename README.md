@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
   <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/Express-000000?logo=express&logoColor=white" />
+<img src="https://img.shields.io/badge/License-MIT-green" />
 </p>
 
 <p align="center">
@@ -105,4 +106,4 @@ The server runs on port `5000`.
   Built with React, TypeScript, and Vite.
 </p>
 
-<img src="https://img.shields.io/badge/License-MIT-green" />
+
