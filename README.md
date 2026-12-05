@@ -104,3 +104,5 @@ The server runs on port `5000`.
 <p align="center">
   Built with React, TypeScript, and Vite.
 </p>
+
+<img src="https://img.shields.io/badge/License-MIT-green" />
