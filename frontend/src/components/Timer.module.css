@@ -62,6 +62,106 @@
   animation: cover 0.38s var(--ease);
 }
 
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 48px 24px;
+  border-radius: 0;
+  background: #2c2c2e;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
+.fullscreen .phase,
+.fullscreen .sessionCount,
+.fullscreen .taskTitle {
+  position: static;
+  margin: 0;
+  max-width: min(80vw, 720px);
+  font-size: clamp(16px, 2.5vw, 28px);
+  text-align: center;
+}
+
+.fullscreen .time {
+  position: static;
+  margin: 12px 0;
+  font-size: clamp(72px, 20vw, 220px);
+}
+
+.fullscreen .pauseButton,
+.fullscreen .startButton,
+.fullscreen .stopButton,
+.fullscreen .skipButton {
+  position: absolute;
+  top: auto;
+  bottom: max(48px, 10vh);
+  width: 52px;
+  height: 52px;
+  font-size: 18px;
+}
+
+.fullscreen .pauseButton,
+.fullscreen .startButton {
+  left: calc(50% - 82px);
+}
+
+.fullscreen .stopButton {
+  left: calc(50% - 26px);
+}
+
+.fullscreen .skipButton {
+  left: calc(50% + 30px);
+}
+
+.expandButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: #ffffff;
+  background: rgba(235, 235, 245, 0.16);
+  border: 0;
+  border-radius: 50%;
+  font-size: 8px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background-color 0.2s ease;
+}
+
+.fullscreen .expandButton {
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.expandButton:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.fullscreenMessage {
+  position: fixed;
+  z-index: 2001;
+}
+
 .timer[data-phase="break"] {
   --accent: #40c8e0;
   --accent-bg: rgba(64, 200, 224, 0.22);
@@ -177,6 +277,13 @@
   transition: transform 0.25s var(--ease), background-color 0.2s ease;
 }
 
+.timer:not(.fullscreen) .pauseButton,
+.timer:not(.fullscreen) .startButton,
+.timer:not(.fullscreen) .stopButton,
+.timer:not(.fullscreen) .skipButton {
+  top: 8px;
+}
+
 .pauseButton::after,
 .startButton::after,
 .stopButton::after,
@@ -263,7 +370,8 @@
 }
 
 .setup {
-  --field: rgba(118, 118, 128, 0.24);
+  --glass-bg: #3a3a3c;
+  --field: #4a4a4d;
   --label: #ffffff;
   --blue: #0a84ff;
   --blue-press: #409cff;
@@ -277,10 +385,8 @@
   padding: 9px;
   box-sizing: border-box;
   color: var(--label);
-  background: var(--glass-bg);
+  background: #3a3a3c;
   border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
   border-radius: 14px;
   box-shadow: var(--glass-shadow);
   transform-origin: bottom right;
@@ -467,6 +573,10 @@
     color: #ffffff;
     background: rgba(235, 235, 245, 0.26);
   }
+
+  .expandButton:hover {
+    background: rgba(235, 235, 245, 0.3);
+  }
 }
 
 @media (min-width: 560px) {
@@ -555,6 +665,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .timer,
+  .fullscreen,
   .setup,
   .messageBox {
     animation: none;
@@ -567,6 +678,7 @@
   .skipButton,
   .submitButton,
   .closeButton,
+  .expandButton,
   .select,
   .input {
     transition: none;

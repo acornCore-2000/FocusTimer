@@ -1,7 +1,7 @@
 
 .formContainer {
-  --card: var(--glass-bg);
-  --field: rgba(118, 118, 128, 0.24);
+  --card: #3a3a3c;
+  --field: #4a4a4d;
   --label: #ffffff;
   --label-2: rgba(235, 235, 245, 0.6);
   --label-3: rgba(235, 235, 245, 0.3);
@@ -67,9 +67,7 @@
   place-items: center;
   padding: 20px;
   box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.92);
   animation: overlayIn 0.25s ease both;
 }
 
@@ -90,11 +88,8 @@
   overscroll-behavior: contain;
 
   background: var(--card);
-  border: 1px solid var(--glass-border);
+  border: 0;
   border-radius: 18px;
-  box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
 
   animation: formIn 0.3s var(--ease) both;
 }
@@ -116,7 +111,7 @@
   color: var(--label);
 
   background: var(--field);
-  border: 1.5px solid transparent;
+  border: 0;
   border-radius: 10px;
   outline: none;
 
@@ -130,7 +125,6 @@
 .input:focus,
 .form input[type="number"]:focus,
 .select:focus {
-  border-color: var(--blue);
   background: var(--card);
   box-shadow: 0 0 0 3px var(--blue-bg);
 }
@@ -164,6 +158,21 @@
   -moz-appearance: textfield;
 }
 
+.estimatedField {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.estimatedField input[type="number"] {
+  grid-column: auto;
+  grid-row: auto;
+}
+
 .form input[type="number"]::-webkit-inner-spin-button,
 .form input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -171,9 +180,7 @@
 }
 
 /* Estimated duration text */
-.form > span {
-  grid-column: 1;
-  grid-row: 5;
+.estimatedText {
   padding-left: 2px;
   font-size: 12px;
   font-weight: 600;
@@ -183,23 +190,31 @@
 }
 
 /* Time */
-.form input[type="time"] {
+.timeField {
   grid-column: 1;
   grid-row: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-2);
+}
+
+.form input[type="time"] {
   display: block;
+  width: 100%;
   color: var(--label-2);
   font-variant-numeric: tabular-nums;
   color-scheme: dark;
   accent-color: var(--blue);
   background-color: var(--field);
-  border-color: var(--glass-border);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
+  border: 0;
   cursor: pointer;
 }
 
 .form input[type="time"]:focus {
-  border-color: var(--blue);
   background-color: var(--card);
   box-shadow: 0 0 0 3px var(--blue-bg);
 }
@@ -337,12 +352,12 @@
     border-radius: 9px;
   }
 
-  .form input[type="number"] {
+  .estimatedField {
     grid-column: 1;
     grid-row: 3;
   }
 
-  .form input[type="time"] {
+  .timeField {
     grid-column: 2;
     grid-row: 3;
   }
@@ -354,11 +369,6 @@
 
   .form > .input:first-child {
     font-size: 15px;
-  }
-
-  .form > span {
-    grid-column: 1;
-    grid-row: 4;
   }
 
   .buttons {
@@ -386,7 +396,7 @@
 
   .buttons {
     grid-column: 1 / -1;
-    grid-row: 6;
+    grid-row: 5;
     justify-self: end;
   }
 

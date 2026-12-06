@@ -67,7 +67,7 @@ const dataUrl = await domToPng(cardRef.current, {
               <div className={styles.stat}>
                 <span
                   className={styles.statDot}
-                  style={{ background: "#007aff" }}
+                  style={{ background: "#0a84ff" }}
                 ></span>
                 <p className={styles.statText}>{`Actual: ${Math.floor(Number(task.duration))}m`}</p>
               </div>
@@ -83,10 +83,10 @@ const dataUrl = await domToPng(cardRef.current, {
               text={`${Math.round(progress)}%`}
               strokeWidth={30}
               styles={buildStyles({
-                textColor: "#575757",
+                textColor: "#f5f5f7",
                 textSize: "13px",
-                pathColor: "#007aff",
-                trailColor: "#3C3C431F",
+                pathColor: "#0a84ff",
+                trailColor: "rgba(255, 255, 255, 0.16)",
                 strokeLinecap: "butt",
               })}
             />

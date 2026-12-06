@@ -82,39 +82,44 @@ export default function TaskForm({ handleAdd }: HandleAdd) {
             }}
             placeholder="Description"
           />
-          <input
-            placeholder="Estimated Duration (mins)"
-            type="number"
-            value={estimatedDuration}
-            onChange={(e) => {
-              const value = e.target.value;
-              if (Number(value) < 0) {
-                setEstimatedDuration("");
-              } else {
-                setEstimatedDuration(String(value));
-              }
-              const hours = Number(value) / 60;
-              const minutes = Number(value) % 60;
-              setEstimatedHours(String(hours));
-              setEstimatedMinutes(String(minutes));
-            }}
-         required />
-          {Number(estimatedDuration) > 0 && (
-            <span>
-              {Number(estimatedHours) >= 1 &&
-                Math.floor(Number(estimatedHours)) + "h "}
-              {Number(estimatedMinutes) > 0 &&
-                Math.floor(Number(estimatedMinutes)) + "m"}
-            </span>
-          )}
-          <input
-            className={styles.input}
-            type="time"
-            onChange={(e) => {
-              setTime(e.target.value);
-            }}
-            placeholder="Time"
-          />
+          <div className={styles.estimatedField}>
+            <input
+              placeholder="Estimated Duration (mins)"
+              type="number"
+              value={estimatedDuration}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (Number(value) < 0) {
+                  setEstimatedDuration("");
+                } else {
+                  setEstimatedDuration(String(value));
+                }
+                const hours = Number(value) / 60;
+                const minutes = Number(value) % 60;
+                setEstimatedHours(String(hours));
+                setEstimatedMinutes(String(minutes));
+              }}
+              required
+            />
+            {Number(estimatedDuration) > 0 && (
+              <span className={styles.estimatedText}>
+                {Number(estimatedHours) >= 1 &&
+                  Math.floor(Number(estimatedHours)) + "h "}
+                {Number(estimatedMinutes) > 0 &&
+                  Math.floor(Number(estimatedMinutes)) + "m"}
+              </span>
+            )}
+          </div>
+          <label className={styles.timeField}>
+            Select time
+            <input
+              className={styles.input}
+              type="time"
+              onChange={(e) => {
+                setTime(e.target.value);
+              }}
+            />
+          </label>
           <select
             className={styles.select}
             value={priority}

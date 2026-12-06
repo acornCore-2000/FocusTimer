@@ -7,6 +7,11 @@ import Timer from "./Timer";
 import ImageExport from "./ImageExport";
 import { IoIosShareAlt } from "react-icons/io";
 
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+});
+
 export interface TaskDetails {
   id: number;
   name: string;
@@ -173,7 +178,11 @@ export default function Task({ task, changeStatus, deleteTask }: TaskType) {
               {!task.done && task.priority.length !== 0 && (
                 <span className={styles[task.priority]}>{task.priority}</span>
               )}
-              {!task.done && <span className={styles.day}>Today</span>}
+              {!task.done && (
+                <span className={styles.day}>
+                  {dateFormatter.format(new Date())}
+                </span>
+              )}
               {!task.done && task.time.length !== 0 && (
                 <span className={styles.time}>{String(task.time)}</span>
               )}
@@ -253,35 +262,39 @@ export default function Task({ task, changeStatus, deleteTask }: TaskType) {
                 setDescription(e.target.value.slice(0, 50));
               }}
             />
-            <input
-              className={styles.estimatedInput}
-              placeholder="Estimated Duration (mins)"
-              type="number"
-              value={estimatedDuration}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (Number(value) < 0) {
-                  setEstimatedDuration("0");
-                } else {
-                  setEstimatedDuration(value);
-                }
-              }}
-            />
-            {Number(estimatedDuration) > 0 && (
-              <span className={styles.estimatedText}>
-                {estimatedHours >= 1 && estimatedHours + "h "}
-                {estimatedMinutes > 0 && Math.floor(estimatedMinutes) + "m"}
-              </span>
-            )}
-            <input
-              className={styles.time}
-              placeholder="Time"
-              type="time"
-              value={time}
-              onChange={(e) => {
-                setTime(String(e.target.value));
-              }}
-            />
+            <div className={styles.estimatedField}>
+              <input
+                className={styles.estimatedInput}
+                placeholder="Estimated Duration (mins)"
+                type="number"
+                value={estimatedDuration}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (Number(value) < 0) {
+                    setEstimatedDuration("0");
+                  } else {
+                    setEstimatedDuration(value);
+                  }
+                }}
+              />
+              {Number(estimatedDuration) > 0 && (
+                <span className={styles.estimatedText}>
+                  {estimatedHours >= 1 && estimatedHours + "h "}
+                  {estimatedMinutes > 0 && Math.floor(estimatedMinutes) + "m"}
+                </span>
+              )}
+            </div>
+            <label className={styles.timeField}>
+              Select time
+              <input
+                className={styles.time}
+                type="time"
+                value={time}
+                onChange={(e) => {
+                  setTime(String(e.target.value));
+                }}
+              />
+            </label>
             <select
               className={styles.prioritySelect}
               value={priority}

@@ -1,5 +1,6 @@
 
 .overlay {
+  --glass-field: #36383f;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -17,23 +18,21 @@
 }
 
 .card {
-  --glass-field: rgba(118, 118, 128, 0.24);
+  --glass-field: #3a3a3c;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   width: 100%;
   max-width: 360px;
   background: linear-gradient(
-    135deg,
-    rgba(99, 99, 102, 0.62) 0%,
-    rgba(72, 72, 74, 0.4) 58%,
-    rgba(58, 58, 60, 0.22) 100%
+    145deg,
+    #3a3a3c 0%,
+    #29292c 48%,
+    #1c1c1e 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0;
   box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
   box-sizing: border-box;
 }
 
@@ -44,9 +43,9 @@
   padding: 14px 20px;
   background: linear-gradient(
     135deg,
-    rgba(99, 99, 102, 0.72) 0%,
-    rgba(72, 72, 74, 0.42) 58%,
-    rgba(58, 58, 60, 0.18) 100%
+    #0a84ff 0%,
+    #0874e8 54%,
+    #0056c7 100%
   );
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -169,7 +168,7 @@
 }
 
 .chart :global(.CircularProgressbar-trail) {
-  stroke: rgba(255, 255, 255, 0.12) !important;
+  stroke: rgba(255, 255, 255, 0.16) !important;
 }
 
 .chart svg text {

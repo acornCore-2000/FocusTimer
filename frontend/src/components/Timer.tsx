@@ -1,10 +1,11 @@
-import { useState, useLayoutEffect } from "react";
+import { useState, useLayoutEffect, useEffect, useRef } from "react";
 import styles from "./Timer.module.css";
 import { useTimer } from "react-timer-hook";
 import { IoIosSkipForward } from "react-icons/io";
 import { FaPause } from "react-icons/fa6";
-import { FaPlay } from "react-icons/fa";
+import { FaPlay, FaExpand, FaCompress } from "react-icons/fa";
 import { FaStop } from "react-icons/fa";
+import { createPortal } from "react-dom";
 
 interface DataType {
   id: number;
@@ -30,6 +31,8 @@ export default function Timer({ changeDuration, taskName }: TimerProps) {
   const [isFinished, setIsFinished] = useState(true);
   const [isTimer, setIsTimer] = useState(false);
   const [focusedMinutes, setFocusedMinutes] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const messageTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 
   const breakSound = new Audio ("https://cdn.pixabay.com/audio/2026/03/02/audio_8ca591e3c0.mp3");
@@ -42,50 +45,58 @@ export default function Timer({ changeDuration, taskName }: TimerProps) {
       onExpire: () => setIsExpired(true),
     });
 
-
+  useEffect(
+    () => () => {
+      if (messageTimeoutRef.current !== null) {
+        clearTimeout(messageTimeoutRef.current);
+      }
+    },
+    [],
+  );
 
   useLayoutEffect(() => {
     if (!isExpired) {
       return;
     }
 
- 
+    const showTimedMessage = (nextMessage: string) => {
+      if (messageTimeoutRef.current !== null) {
+        clearTimeout(messageTimeoutRef.current);
+      }
+
+      setMessage(nextMessage);
+      setShowMessage(true);
+      messageTimeoutRef.current = setTimeout(() => {
+        setShowMessage(false);
+        messageTimeoutRef.current = null;
+      }, 3000);
+    };
+
     if (phase === "focus") {
       setPhase("break");
       breakSound.play();
-      setMessage("Time to take a short break!");
+      showTimedMessage("Time to take a short break!");
       const focused = focusDuration - totalSeconds / 60;
         const newTotal = focusedMinutes + focused;
       setFocusedMinutes(newTotal);
         changeDuration({ focused: newTotal });
-      setShowMessage(true);
-      setTimeout(()=>{
-      setShowMessage(false);
-      }, 3000)
         restart(new Date(Date.now() + breakDuration * 60 * 1000), false);
     } else if (session < sessions) {
       setSession((s) => s + 1);
       setPhase("focus");
       focusSound.play();
       
-      setMessage("Break is over, back to work!");
-       setShowMessage(true);
-      setTimeout(()=>{
-      setShowMessage(false);
-      }, 3000)
+      showTimedMessage("Break is over, back to work!");
         restart(new Date(Date.now() + focusDuration * 60 * 1000), false);
     } else {
       setIsFinished(true);
+      setIsExpanded(false);
 finishedSound.play();
     setIsTimer(false);
     setPhase("focus");
     setSession(1);
     setIsExpired(false);
-    setShowMessage(true);
-      setTimeout(()=>{
-      setShowMessage(false);
-      }, 3000)
-    setMessage("Pomodoro complete!");
+    showTimedMessage("Pomodoro complete!");
     restart(new Date(Date.now() + focusDuration * 60 * 1000), false);
     }
   }, [isExpired]);
@@ -93,6 +104,7 @@ finishedSound.play();
   const startPomodoro = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setIsExpanded(false);
     restart(new Date(Date.now() + focusDuration * 60 * 1000));
     setIsTimer(true);
   };
@@ -109,10 +121,15 @@ finishedSound.play();
     restart(new Date(Date.now() + focusDuration * 60 * 1000), false);
     setIsFinished(true);
     setIsTimer(false);
+    setIsExpanded(false);
     setPhase("focus");
     setIsExpired(false);
     setSession(1);
     setShowMessage(false);
+    if (messageTimeoutRef.current !== null) {
+      clearTimeout(messageTimeoutRef.current);
+      messageTimeoutRef.current = null;
+    }
   };
 
   const handleStart = () => {
@@ -124,6 +141,86 @@ finishedSound.play();
     pause();
     setIsExpired(true);
   };
+
+  const activeTimer = (
+    <div
+      className={`${styles.timer} ${isExpanded ? styles.fullscreen : ""}`}
+      data-phase={phase}
+      data-timer-active="true"
+    >
+      <p className={styles.phase}>
+        {phase === "focus" ? "Focus" : "Break"}
+      </p>
+      <p className={styles.time}>
+        {String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:
+        {String(seconds).padStart(2, "0")}
+      </p>
+      <p className={styles.sessionCount}>
+        {session}/{sessions}
+      </p>
+      {taskName && <p className={styles.taskTitle}>{taskName}</p>}
+      {!isExpired && !isFinished && (
+        <button
+          className={styles.pauseButton}
+          type="button"
+          onClick={isRunning ? pause : resume}
+          aria-label={isRunning ? "Pause timer" : "Resume timer"}
+        >
+          {isRunning ? <FaPause /> : <FaPlay />}
+        </button>
+      )}
+
+      <button
+        className={styles.stopButton}
+        type="button"
+        onClick={handleStop}
+        aria-label="Stop timer"
+      >
+        <FaStop />
+      </button>
+      {!isFinished && isExpired && (
+        <button
+          className={styles.startButton}
+          type="button"
+          onClick={handleStart}
+          aria-label="Start timer"
+        >
+          <FaPlay />
+        </button>
+      )}
+      {!isFinished && !isExpired && (
+        <button
+          className={styles.skipButton}
+          type="button"
+          onClick={handleSkip}
+          aria-label="Skip timer phase"
+        >
+          <IoIosSkipForward size={10} />
+        </button>
+      )}
+      <button
+        className={styles.expandButton}
+        type="button"
+        onClick={() => setIsExpanded((expanded) => !expanded)}
+        aria-label={isExpanded ? "Minimize timer" : "Expand timer"}
+        title={isExpanded ? "Minimize timer" : "Expand timer"}
+      >
+        {isExpanded ? <FaCompress /> : <FaExpand />}
+      </button>
+    </div>
+  );
+
+  const timerMessage = (
+    <div
+      className={`${styles.messageWrapper} ${isExpanded ? styles.fullscreenMessage : ""}`}
+    >
+      {showMessage && !isFinished && isExpired && (
+        <div className={styles.messageBox}>
+          <p className={styles.message}>{message}</p>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -146,71 +243,22 @@ finishedSound.play();
           </button>
         </div>
       )}
-      {isTimer ? (
-        <>
-          <div
-            className={styles.timer}
-            data-phase={phase}
-            data-timer-active="true"
-          >
-            <p className={styles.phase}>
-              {phase === "focus" ? "Focus" : "Break"}
-            </p>
-            <p className={styles.time}>
-              {String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:
-              {String(seconds).padStart(2, "0")}
-            </p>
-            <p className={styles.sessionCount}>
-              {session}/{sessions}
-            </p>
-            {taskName && <p className={styles.taskTitle}>{taskName}</p>}
-            {!isExpired && !isFinished && (
-              <button
-                className={styles.pauseButton}
-                type="button"
-                onClick={isRunning ? pause : resume}
-              >
-                {isRunning ? <FaPause /> : <FaPlay />}
-              </button>
-            )}
-
-            <button
-              className={styles.stopButton}
-              type="button"
-              onClick={handleStop}
-            >
-              <FaStop />
-            </button>
-            {!isFinished && isExpired && (
-              <button
-                className={styles.startButton}
-                type="submit"
-                onClick={handleStart}
-              >
-                <FaPlay />
-              </button>
-            )}
-            {!isFinished && !isExpired && (
-              <button
-                className={styles.skipButton}
-                type="button"
-                onClick={handleSkip}
-              >
-                <IoIosSkipForward size={10} />
-              </button>
-            )}
-          </div>
-          <div className={styles.messageWrapper}>
-            {showMessage && !isFinished && isExpired && (
-              <div className={styles.messageBox}>
-                <p className={styles.message}>{message}</p>
-              </div>
-            )}
-          </div>
-        </>
-      ) : (
-        !isTimer &&
-        !isFinished && (
+      {isTimer &&
+        (isExpanded
+          ? createPortal(
+              <>
+                {activeTimer}
+                {timerMessage}
+              </>,
+              document.body,
+            )
+          : (
+              <>
+                {activeTimer}
+                {timerMessage}
+              </>
+            ))}
+      {!isTimer && !isFinished && (
           <div className={styles.setup}>
             <form className={styles.form} onSubmit={startPomodoro}>
               <label className={styles.label} htmlFor="focus">
@@ -264,7 +312,6 @@ finishedSound.play();
               </button>
             </form>
           </div>
-        )
       )}
     </>
   );
