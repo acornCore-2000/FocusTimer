@@ -20,8 +20,8 @@ type TimerProps = {
 };
 
 export default function Timer({ changeDuration, taskName }: TimerProps) {
-  const [focusDuration, setFocusDuration] = useState(1);
-  const [breakDuration, setBreakDuration] = useState(0.01);
+  const [focusDuration, setFocusDuration] = useState(25);
+  const [breakDuration, setBreakDuration] = useState(5);
   const [session, setSession] = useState(1);
   const [sessions, setSessions] = useState(4);
   const [phase, setPhase] = useState<"focus" | "break">("focus");
@@ -270,7 +270,7 @@ finishedSound.play();
                 value={focusDuration}
                 onChange={(e) => setFocusDuration(Number(e.target.value))}
               >
-                <option value="5">25 mins</option>
+                <option value="25">25 mins</option>
                 <option value="40">40 mins</option>
                 <option value="50">50 mins</option>
                 <option value="90">90 mins</option>
